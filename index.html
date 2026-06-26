@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess Who is the Couple — The Elevation Church Manchester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div id="vignette"></div>
+
+  <!-- TITLE SCREEN -->
+  <section id="title-screen" class="screen active">
+    <div class="title-inner">
+      <div class="logo-pill">
+        <img src="Component 4.png" alt="The Elevation Church Manchester" />
+      </div>
+      <p class="kicker">Family Life presents</p>
+      <h1 class="main-title">Guess Who is<br><span class="accent">the Couple</span></h1>
+      <p class="tagline">Look closely. Guess fast.</p>
+      <button id="start-btn" class="btn btn-primary">Start the Game</button>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game-screen" class="screen">
+    <header class="game-header">
+      <span class="round-label">Couple <span id="round-num">1</span> / <span id="round-total">12</span></span>
+      <span class="brand">Guess Who is the Couple</span>
+    </header>
+
+    <div class="stage">
+      <div class="photo-frame" id="photo-frame">
+        <img id="photo" src="" alt="Mystery couple" />
+        <div class="photo-glow"></div>
+        <div class="photo-counter" id="photo-counter"></div>
+      </div>
+
+      <div class="prompt" id="prompt">Who is this couple?</div>
+
+      <!-- Countdown ring -->
+      <div class="countdown" id="countdown">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="54" />
+          <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="54" />
+        </svg>
+        <span class="count-num" id="count-num">15</span>
+      </div>
+
+      <!-- Reveal name -->
+      <div class="reveal" id="reveal">
+        <p class="reveal-eyebrow">It's...</p>
+        <h2 class="reveal-name" id="reveal-name"></h2>
+      </div>
+    </div>
+
+    <footer class="controls">
+      <button id="prev-btn" class="btn btn-ghost" title="Previous couple">‹ Prev</button>
+      <button id="action-btn" class="btn btn-primary">Reveal</button>
+      <button id="next-btn" class="btn btn-ghost" title="Next couple">Next ›</button>
+      <button id="restart-btn" class="btn btn-ghost btn-small" title="Back to start">Restart</button>
+    </footer>
+  </section>
+
+  <!-- END SCREEN -->
+  <section id="end-screen" class="screen">
+    <div class="title-inner">
+      <div class="logo-pill">
+        <img src="Component 4.png" alt="The Elevation Church Manchester" />
+      </div>
+      <h1 class="main-title">That's a <span class="accent">Wrap!</span></h1>
+      <p class="tagline">Thank you for playing, Couples Evening.</p>
+      <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
