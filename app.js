@@ -109,20 +109,28 @@
     return result;
   }
 
-  async function loadCouples() {
-    try {
-      couples = await scanCouples();
-    } catch (e) {
+  let loadingPromise = null;
+  function loadCouples() {
+    if (couples.length) return Promise.resolve(couples);
+    if (loadingPromise) return loadingPromise;
+    loadingPromise = (async () => {
+      let result = [];
       try {
-        const data = await (await fetch("manifest.json")).json();
-        couples = data.couples || [];
-      } catch (e2) {
-        couples = [];
-        alert("Could not load couples — please run this through the local server (see terminal).");
-        return;
+        result = await scanCouples();            // works locally (live folder listing)
+      } catch (e) {
+        try {                                     // GitHub Pages / static: use manifest
+          const data = await (await fetch("manifest.json", { cache: "no-store" })).json();
+          result = data.couples || [];
+        } catch (e2) {
+          result = [];
+        }
       }
-    }
-    els.roundTotal.textContent = couples.length;
+      couples = result;
+      if (couples.length) els.roundTotal.textContent = couples.length;
+      loadingPromise = null;                       // allow a retry if it came back empty
+      return couples;
+    })();
+    return loadingPromise;
   }
 
   loadCouples();
@@ -145,8 +153,15 @@
 
   // ---------- Game flow ----------
   async function startGame() {
-    if (!couples.length) await loadCouples();
-    if (!couples.length) return;
+    if (!couples.length) {
+      els.startBtn.textContent = "Loading…";
+      await loadCouples();
+      els.startBtn.textContent = "Start the Game";
+    }
+    if (!couples.length) {
+      alert("Could not load couples. Check your connection and try again.");
+      return;
+    }
     Sound.ensure();
     order = shuffle(couples.map((_, i) => i));
     idx = 0;
@@ -182,20 +197,25 @@
     startCountdown();
   }
 
+  // Single <img>; set its src synchronously so it ALWAYS matches the current
+  // couple. Reassigning onload each call cancels any stale fade-in from a slow
+  // previous load — no cross-couple mismatch even on a laggy connection.
   function setPhoto(src) {
+    const url = encodeURI(src);
+    if (els.photo.getAttribute("src") === url) {
+      els.photoFrame.classList.remove("loading");
+      els.photo.style.opacity = "1";
+      return;
+    }
     els.photo.style.opacity = "0";
-    const img = new Image();
-    img.onload = () => {
-      els.photo.src = img.src;
-      requestAnimationFrame(() => {
-        els.photo.style.transition = "opacity .5s ease";
-        els.photo.style.opacity = "1";
-      });
+    els.photoFrame.classList.add("loading");
+    els.photo.onload = () => {
+      els.photoFrame.classList.remove("loading");
+      els.photo.style.opacity = "1";
     };
-    img.src = encodeURI(src);
-    // fallback if cached/instant
-    els.photo.src = encodeURI(src);
-    els.photo.style.opacity = "1";
+    els.photo.onerror = () => { els.photoFrame.classList.remove("loading"); };
+    els.photo.src = url;
+    if (els.photo.complete && els.photo.naturalWidth > 0) els.photo.onload();
   }
 
   function startCountdown() {
