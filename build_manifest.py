@@ -16,12 +16,16 @@ def clean_name(folder: str) -> str:
 
 
 def sort_key(filename: str):
-    """Prefer the 'main' photo (one whose name starts with 'the') first,
-    then by trailing-underscore count, then alphabetically."""
+    """Ordering for the photos shown per couple:
+    1. a photo named 'main' always comes first (the one to guess),
+    2. then names starting with 'the',
+    3. then fewer underscores, then alphabetically."""
+    stem = os.path.splitext(filename)[0].lower()
     lower = filename.lower()
+    is_main = 0 if stem.startswith("main") else 1
     starts_the = 0 if lower.startswith("the") else 1
     underscores = len(re.findall(r"_", os.path.splitext(filename)[0]))
-    return (starts_the, underscores, lower)
+    return (is_main, starts_the, underscores, lower)
 
 
 def main():
@@ -45,7 +49,7 @@ def main():
         })
 
     manifest = {
-        "title": "Guess Who is the Couple",
+        "title": "Guess the Couple",
         "subtitle": "The Elevation Church Manchester",
         "couples": couples,
     }

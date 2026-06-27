@@ -1,4 +1,4 @@
-# Guess Who is the Couple — The Elevation Church Manchester
+# Guess the Couple — The Elevation Church Manchester
 
 A dramatic photo-guessing game for Couples Evening. Show a couple's photo, run a
 countdown while everyone guesses, then reveal the name with confetti. Couples with

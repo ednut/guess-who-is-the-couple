@@ -1,17 +1,18 @@
 {
-  "title": "Guess Who is the Couple",
+  "title": "Guess the Couple",
   "subtitle": "The Elevation Church Manchester",
   "couples": [
     {
       "name": "The Adebusuyi's",
       "images": [
-        "family life couples/The Adebusuyi's/the-Adebusuyi's.jpeg",
+        "family life couples/The Adebusuyi's/main.jpeg",
         "family life couples/The Adebusuyi's/the-Adebusuyi's_.jpeg"
       ]
     },
     {
       "name": "The Adegbite's",
       "images": [
+        "family life couples/The Adegbite's/main.jpeg",
         "family life couples/The Adegbite's/the-adegbite's.jpg",
         "family life couples/The Adegbite's/30c6dd45-3732-4e3f-87a2-d780c1b95b3e.jpg",
         "family life couples/The Adegbite's/IMG_1156.JPG",
@@ -21,7 +22,7 @@
     {
       "name": "The Aringbangba's",
       "images": [
-        "family life couples/The Aringbangba's/the_Aringbangba's.jpg",
+        "family life couples/The Aringbangba's/main.jpg",
         "family life couples/The Aringbangba's/the_Aringbangba'_s.jpg.jpg",
         "family life couples/The Aringbangba's/03bd93ae-aa1a-401b-b73b-45ca0999ad6a-1_all_3666.jpg",
         "family life couples/The Aringbangba's/03bd93ae-aa1a-401b-b73b-45ca0999ad6a-1_all_3700.jpg"
@@ -36,18 +37,23 @@
     {
       "name": "The Babalola's",
       "images": [
+        "family life couples/The Babalola's/main.jpeg",
         "family life couples/The Babalola's/the-Babalola's.jpeg",
         "family life couples/The Babalola's/the-Babalola's_.jpeg",
-        "family life couples/The Babalola's/the-Babalola's__.jpeg",
-        "family life couples/The Babalola's/the-Babalola's___.jpeg",
-        "family life couples/The Babalola's/the-Babalola's_____.jpeg"
+        "family life couples/The Babalola's/the-Babalola's__.jpeg"
       ]
     },
     {
       "name": "The Danquah's",
       "images": [
-        "family life couples/The Danquah's/the-danquah's.jpg",
-        "family life couples/The Danquah's/the-danquah's_.jpeg"
+        "family life couples/The Danquah's/main.jpeg",
+        "family life couples/The Danquah's/the-danquah's.jpg"
+      ]
+    },
+    {
+      "name": "The Hambolu's",
+      "images": [
+        "family life couples/The Hambolu's/WhatsApp Image 2026-06-27 at 12.53.03 pm.jpeg"
       ]
     },
     {
@@ -65,18 +71,18 @@
     {
       "name": "The Lamuren's",
       "images": [
-        "family life couples/The Lamuren's/the-Lamuren's.jpg",
+        "family life couples/The Lamuren's/main.jpg",
         "family life couples/The Lamuren's/the-Lamuren's_.jpg"
       ]
     },
     {
       "name": "The Olatunji's",
       "images": [
+        "family life couples/The Olatunji's/main.jpeg",
         "family life couples/The Olatunji's/the_Olatunji's.jpeg",
         "family life couples/The Olatunji's/the_Olatunji's.jpeg.jpeg",
         "family life couples/The Olatunji's/image0.jpeg",
-        "family life couples/The Olatunji's/image1.jpeg",
-        "family life couples/The Olatunji's/image3.jpeg"
+        "family life couples/The Olatunji's/image1.jpeg"
       ]
     },
     {
@@ -88,7 +94,7 @@
     {
       "name": "The Sola-Oluleye's",
       "images": [
-        "family life couples/The Sola-Oluleye's/the_Sola-Oluleye's.png",
+        "family life couples/The Sola-Oluleye's/main.png",
         "family life couples/The Sola-Oluleye's/the_Sola-Oluleye's_.jpg"
       ]
     }

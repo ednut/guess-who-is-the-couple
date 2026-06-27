@@ -52,13 +52,15 @@
     return folder.trim().replace(/\.+$/, "");
   }
 
-  // Mirrors build_manifest.py ordering: "the…" first, fewer underscores first, then A–Z
+  // Mirrors build_manifest.py ordering: a photo named "main" first, then "the…",
+  // then fewer underscores, then A–Z.
   function imgSortKey(file) {
+    const stem = file.replace(IMG_RE, "").toLowerCase();
     const lower = file.toLowerCase();
+    const isMain = stem.startsWith("main") ? 0 : 1;
     const startsThe = lower.startsWith("the") ? 0 : 1;
-    const base = file.replace(IMG_RE, "");
-    const underscores = (base.match(/_/g) || []).length;
-    return [startsThe, underscores, lower];
+    const underscores = (file.replace(IMG_RE, "").match(/_/g) || []).length;
+    return [isMain, startsThe, underscores, lower];
   }
   function bySortKey(a, b) {
     const ka = imgSortKey(a), kb = imgSortKey(b);
